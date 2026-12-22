@@ -1,9 +1,11 @@
-import app from "./app.js"; 
+import app from "./src/app.js"; // <-- Ruta corregida
 import serverline from "serverline";
 import fs from "fs";
 import http from "http";
 import util from "util";
 import nodemailer from "nodemailer";
+
+// ... (El resto de tu código original queda exactamente igual) ...
 
 // 1. SMTP Setup (Prioritize Environment Variable for Render)
 const smtpPassword = process.env.SMTP_PASSWORD || (fs.existsSync("conf/smtp_password.txt") ? fs.readFileSync("conf/smtp_password.txt", { "encoding": "utf-8" }) : false);
